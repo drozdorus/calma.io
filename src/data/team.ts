@@ -58,6 +58,7 @@ export const team: TeamMember[] = [
     role: 'Numbers Whisperer',
     linkedin: 'https://www.linkedin.com/in/iulia-gorodenska-a57109264/',
   },
+  { name: 'Kate', alt: 'Kate', img: 'kate.svg', role: 'Creative Showrunner' },
 ];
 
 const MINT = [61, 214, 140]; // --secondary
