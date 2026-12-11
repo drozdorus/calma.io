@@ -49,7 +49,6 @@ export const team: TeamMember[] = [
     linkedin: 'https://www.linkedin.com/in/mykola-chudak-b7511733a/',
   },
   { name: 'Lisa', alt: 'Lisa', img: 'lisa.svg', role: 'Cut & Hook Specialist' },
-  { name: 'Max', alt: 'Max', img: 'max.svg', role: 'Frame Surgeon' },
   { name: 'Alex', alt: 'Alex', img: 'alex.svg', role: 'Pixel Perfectionist' },
   {
     name: 'Julia',
