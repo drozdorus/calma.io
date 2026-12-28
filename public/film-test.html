@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Film test</title>
+<style>body{background:#111;color:#eee;font:14px/1.35 Menlo,monospace;margin:12px}video{width:100%;aspect-ratio:16/9;background:#000;display:block}h2{font-size:16px;margin:22px 0 6px}pre{white-space:pre-wrap;word-break:break-word;background:#222;padding:8px;margin:4px 0;min-height:3em}iframe{width:100%;height:560px;border:1px solid #555}</style></head><body>
+<p>Tap play on 1, 2, 3 and 4, wait 5 seconds each, then send screenshots of the grey boxes.</p>
+<h2>1. Bare video</h2><video controls playsinline src="/video/calma-film-v2.mp4"></video><pre></pre>
+<h2>2. + poster, captions</h2><video controls playsinline preload="metadata" poster="/video/calma-film-poster.webp" src="/video/calma-film-v2.mp4"><track kind="captions" src="/video/calma-film.en.vtt" srclang="en" label="English"></video><pre></pre>
+<h2>3. No playsinline (fullscreen)</h2><video controls preload="none" src="/video/calma-film-v2.mp4"></video><pre></pre>
+<h2>4. Real homepage</h2><iframe src="/?film-test=1#about" allow="autoplay; fullscreen"></iframe><pre></pre>
+<script>
+function watch(v,out){const t0=performance.now(),log=[];const show=()=>{out.textContent='rs='+v.readyState+' ns='+v.networkState+' t='+v.currentTime.toFixed(1)+' dur='+v.duration+' err='+(v.error?v.error.code+' '+v.error.message:'none')+'\nsrc='+v.currentSrc.split('/').pop()+'\n'+log.slice(-9).join(' | ')};
+['loadstart','loadedmetadata','canplay','play','playing','waiting','stalled','suspend','error','abort','emptied','pause','ended'].forEach(e=>v.addEventListener(e,()=>{log.push(((performance.now()-t0)/1000).toFixed(1)+' '+e);show()}));
+const p=v.play;v.play=function(){const r=p.call(v);r.catch(e=>{log.push('REJECT '+e.name+': '+e.message);show()});return r};setInterval(show,1000);show()}
+document.querySelectorAll('body>video').forEach(v=>watch(v,v.nextElementSibling));
+const f=document.querySelector('iframe');const hook=()=>{const v=f.contentDocument&&f.contentDocument.querySelector('.brand-film video');if(v&&!v._w){v._w=1;watch(v,f.nextElementSibling)}};f.addEventListener('load',hook);setInterval(hook,500);
+</script></body></html>
