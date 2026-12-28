@@ -1,7 +1,7 @@
 ---
 // Brand film: click-to-play with sound, no autoplay (the story is in the
-// voiceover). preload="none" means visitors who never press play download only
-// the poster. Without JS the native controls stay; with JS a branded play
+// voiceover). preload="metadata" fetches the header, not the film, so the
+// player has its duration before the tap: with "none" it sat empty on an iPhone. Without JS the native controls stay; with JS a branded play
 // button covers the poster and hands over to the native controls on click.
 //
 // Encoding: keep H.264 at level 4.0 with few reference frames (-level:v 4.0
@@ -14,13 +14,13 @@
   <video
     controls
     playsinline
-    preload="none"
+    preload="metadata"
+    src="/video/calma-film-v2.mp4"
     width="1920"
     height="1080"
     poster="/video/calma-film-poster.webp"
     aria-label="Calma brand film, 39 seconds"
   >
-    <source src="/video/calma-film-v2.mp4" type="video/mp4" />
     <track kind="captions" src="/video/calma-film.en.vtt" srclang="en" label="English" />
   </video>
   <button class="brand-film-play" type="button" aria-label="Play the Calma film, 39 seconds, with sound" hidden>
@@ -43,10 +43,11 @@
     };
 
     button.addEventListener('click', () => {
-      button.hidden = true;
-      video.controls = true;
-      video.focus({ preventScroll: true });
+      // play() comes first, straight from the tap; the rest must not delay it.
       video.play().catch(() => {}); // native controls are visible as the fallback
+      video.controls = true;
+      button.hidden = true;
+      video.addEventListener('playing', () => video.focus({ preventScroll: true }), { once: true });
     });
 
     // load() brings the poster back instead of freezing on the last frame.
@@ -90,12 +91,10 @@
     display: none;
   }
 
-  /* Sits under the "Calma generates leads" lettering in the poster frame:
-     dead centre would cover the robot. */
   .brand-film-icon {
     position: absolute;
-    left: 69%;
-    top: 64%;
+    left: 50%;
+    top: 50%;
     display: grid;
     place-items: center;
     width: clamp(52px, 8vw, 84px);
