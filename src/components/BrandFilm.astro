@@ -1,12 +1,11 @@
 ---
 // Brand film: click-to-play with sound, no autoplay (the story is in the
-// voiceover). preload="metadata" fetches the header, not the film, so the
-// player has its duration before the tap: with "none" it sat empty on an iPhone. Without JS the native controls stay; with JS a branded play
+// voiceover). preload="metadata" fetches the header, not the film. Without JS the native controls stay; with JS a branded play
 // button covers the poster and hands over to the native controls on click.
 //
 // Encoding: keep H.264 at level 4.0 with few reference frames (-level:v 4.0
-// -refs 3). x264's slowest presets push 1080p to level 5.1, beyond what phone
-// hardware decoders are guaranteed to play. A new cut gets a new file name, so
+// -refs 3). x264's slowest presets push 1080p to level 5.1, which older
+// phones may not decode. A new cut gets a new file name, so
 // no phone keeps the old bytes cached.
 ---
 
@@ -20,9 +19,7 @@
     height="1080"
     poster="/video/calma-film-poster.webp"
     aria-label="Calma brand film, 39 seconds"
-  >
-    <track kind="captions" src="/video/calma-film.en.vtt" srclang="en" label="English" />
-  </video>
+  ></video>
   <button class="brand-film-play" type="button" aria-label="Play the Calma film, 39 seconds, with sound" hidden>
     <span class="brand-film-icon">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -33,9 +30,26 @@
 </div>
 
 <script>
+  // iPadOS reports itself as a Mac, hence the touch check.
+  const isIOS =
+    /iPhone|iPad|iPod/.test(navigator.userAgent) ||
+    (navigator.userAgent.includes('Macintosh') && navigator.maxTouchPoints > 1);
+
   document.querySelectorAll<HTMLElement>('.brand-film').forEach((film) => {
     const video = film.querySelector('video')!;
     const button = film.querySelector('button')!;
+
+    // Captions are added here, not in the markup, to skip iOS: on an iPhone
+    // the film refused to play with the <track> + poster markup, while the
+    // bare video played (tested on device 2026-12-28).
+    if (!isIOS) {
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.src = '/video/calma-film.en.vtt';
+      track.srclang = 'en';
+      track.label = 'English';
+      video.append(track);
+    }
 
     const showPoster = () => {
       video.controls = false;
