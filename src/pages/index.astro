@@ -9,6 +9,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TeamCards from '../components/TeamCards.astro';
+import BrandFilm from '../components/BrandFilm.astro';
 import StatsStrip from '../components/StatsStrip.astro';
 import SectionNav from '../components/SectionNav.astro';
 import IconSprite from '../components/IconSprite.astro';
@@ -142,6 +143,17 @@ const latestPosts = (await getCollection('blog'))
           "publisher": { "@id": "https://calma.io/#organization" },
           "description": "Performance lead generation company for the US insurance, home services and financial verticals"
         },
+        {
+          "@type": "VideoObject",
+          "@id": "https://calma.io/#film",
+          "name": "Keep calm, Calma generates leads",
+          "description": "A 39-second film about how Calma generates qualified leads for US insurance, home services and finance companies.",
+          "thumbnailUrl": "https://calma.io/video/calma-film-poster.webp",
+          "contentUrl": "https://calma.io/video/calma-film.mp4",
+          "uploadDate": "2026-12-28T12:00:00+00:00",
+          "duration": "PT39S",
+          "publisher": { "@id": "https://calma.io/#organization" }
+        },
         ...eventsJsonLd,
         {
           "@type": "FAQPage",
@@ -179,6 +191,8 @@ const latestPosts = (await getCollection('blog'))
   <!-- About -->
   <section id="about" class="section about" aria-label="About Calma">
     <div class="container">
+      <BrandFilm />
+
       <div class="home-row about-content">
         <div class="home-head">
           <h2 class="section-title">About Calma</h2>
