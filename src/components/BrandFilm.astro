@@ -3,6 +3,11 @@
 // voiceover). preload="none" means visitors who never press play download only
 // the poster. Without JS the native controls stay; with JS a branded play
 // button covers the poster and hands over to the native controls on click.
+//
+// Encoding: keep H.264 at level 4.0 with few reference frames (-level:v 4.0
+// -refs 3). x264's slowest presets push 1080p to level 5.1, beyond what phone
+// hardware decoders are guaranteed to play. A new cut gets a new file name, so
+// no phone keeps the old bytes cached.
 ---
 
 <div class="brand-film">
@@ -15,7 +20,7 @@
     poster="/video/calma-film-poster.webp"
     aria-label="Calma brand film, 39 seconds"
   >
-    <source src="/video/calma-film.mp4" type="video/mp4" />
+    <source src="/video/calma-film-v2.mp4" type="video/mp4" />
     <track kind="captions" src="/video/calma-film.en.vtt" srclang="en" label="English" />
   </video>
   <button class="brand-film-play" type="button" aria-label="Play the Calma film, 39 seconds, with sound" hidden>
