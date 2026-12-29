@@ -7,6 +7,12 @@
 // -refs 3). x264's slowest presets push 1080p to level 5.1, which older
 // phones may not decode. A new cut gets a new file name, so
 // no phone keeps the old bytes cached.
+//
+// The still loads in two steps: the light 960px file is the video's own
+// poster, then the sharp srcset <img> inside the play button covers it. They
+// are the same frame (6.3s), so the swap only reads as sharpening. The film is
+// 1080p, too soft for retina, so the still was upscaled 2x with Real-ESRGAN
+// (x2plus); a 4K still from the film's 3D project would be better still.
 ---
 
 <div class="brand-film">
@@ -17,10 +23,20 @@
     src="/video/calma-film-v2.mp4"
     width="1920"
     height="1080"
-    poster="/video/calma-film-poster.webp"
+    poster="/video/calma-film-poster-v2-960.webp"
     aria-label="Calma brand film, 39 seconds"
   ></video>
   <button class="brand-film-play" type="button" aria-label="Play the Calma film, 39 seconds, with sound" hidden>
+    <img
+      src="/video/calma-film-poster-v2-1920.webp"
+      srcset="/video/calma-film-poster-v2-960.webp 960w, /video/calma-film-poster-v2-1920.webp 1920w, /video/calma-film-poster-v2-2880.webp 2880w"
+      sizes="(min-width: 1200px) 1168px, 100vw"
+      width="1920"
+      height="1080"
+      loading="lazy"
+      decoding="async"
+      alt=""
+    />
     <span class="brand-film-icon">
       <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
         <path d="M8 5v14l11-7z" />
@@ -103,6 +119,13 @@
 
   .brand-film-play[hidden] {
     display: none;
+  }
+
+  .brand-film-play img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 
   .brand-film-icon {
