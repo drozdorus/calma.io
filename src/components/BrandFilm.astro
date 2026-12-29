@@ -10,8 +10,9 @@
 //
 // The still loads in two steps: the light 960px file is the video's own
 // poster, then the sharp srcset <img> inside the play button covers it. They
-// are the same frame (6.3s), so the swap only reads as sharpening. The film is
-// 1080p, too soft for retina, so the still was upscaled 2x with Real-ESRGAN
+// are the same frame (4.4s, taken from the 24 Mbit/s master), so the swap only
+// reads as sharpening. The master is 1080p too, too soft for retina, so the
+// still was upscaled 2x with Real-ESRGAN
 // (x2plus); a 4K still from the film's 3D project would be better still.
 ---
 
@@ -23,13 +24,13 @@
     src="/video/calma-film-v2.mp4"
     width="1920"
     height="1080"
-    poster="/video/calma-film-poster-v2-960.webp"
+    poster="/video/calma-film-poster-v3-960.webp"
     aria-label="Calma brand film, 39 seconds"
   ></video>
   <button class="brand-film-play" type="button" aria-label="Play the Calma film, 39 seconds, with sound" hidden>
     <img
-      src="/video/calma-film-poster-v2-1920.webp"
-      srcset="/video/calma-film-poster-v2-960.webp 960w, /video/calma-film-poster-v2-1920.webp 1920w, /video/calma-film-poster-v2-2880.webp 2880w"
+      src="/video/calma-film-poster-v3-1920.webp"
+      srcset="/video/calma-film-poster-v3-960.webp 960w, /video/calma-film-poster-v3-1920.webp 1920w, /video/calma-film-poster-v3-2880.webp 2880w"
       sizes="(min-width: 1200px) 1168px, 100vw"
       width="1920"
       height="1080"
