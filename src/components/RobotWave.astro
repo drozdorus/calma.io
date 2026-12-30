@@ -1,0 +1,65 @@
+---
+// The Calma robot looks out from behind the CTA band and waves. The parent must
+// be position: relative and leave room above the band.
+// robot-wave-v1.webp: six transparent frames in a row, arm left to arm right.
+---
+
+<div class="robot-wave" aria-hidden="true"><div class="robot-wave-figure"></div></div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.robot-wave').forEach((el) => {
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    el.classList.add('is-hidden');
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        el.classList.replace('is-hidden', 'is-up');
+      },
+      { threshold: 0.6 }
+    );
+    observer.observe(el);
+  });
+</script>
+
+<style>
+  .robot-wave {
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    width: 230px;
+    aspect-ratio: 560 / 512;
+    margin-left: -115px;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .robot-wave-figure {
+    width: 100%;
+    height: 100%;
+    background: url('/img/robot/robot-wave-v1.webp') 60% 0 / 600% 100% no-repeat;
+  }
+
+  .robot-wave.is-hidden .robot-wave-figure {
+    transform: translateY(100%);
+  }
+
+  .robot-wave.is-up .robot-wave-figure {
+    transition: transform 0.7s cubic-bezier(0.2, 0.9, 0.3, 1);
+    animation: robot-wave 0.34s steps(6, jump-none) 0.6s 6 alternate;
+  }
+
+  @keyframes robot-wave {
+    from { background-position-x: 0%; }
+    to { background-position-x: 100%; }
+  }
+
+  @media (min-width: 901px) {
+    .robot-wave {
+      left: auto;
+      right: 7%;
+      width: 280px;
+      margin-left: 0;
+    }
+  }
+</style>

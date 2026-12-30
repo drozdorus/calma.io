@@ -1,0 +1,108 @@
+---
+// The Calma robot standing in the left rail of Our Methodology. When the block
+// scrolls into view he points at each step in turn and lowers his arm; hovering
+// a step makes him point at it. Decorative: the steps read the same without him.
+//
+// robot-guide-v1.webp is a 6x5 sheet of 30 transparent frames that form a ring:
+// 0 rest, 9 step one, 15 step two, 21 step three, then back to 0.
+---
+
+<div class="robot-guide" aria-hidden="true"></div>
+
+<script>
+  const FRAMES = 30;
+  const COLS = 6;
+  const ROWS = 5;
+  const POSES = [9, 15, 21];
+  const FRAME_MS = 38;
+
+  document.querySelectorAll<HTMLElement>('.robot-guide').forEach((robot) => {
+    const steps = [
+      ...(robot.closest('.methodology')?.querySelectorAll<HTMLElement>('.methodology-step') ?? []),
+    ];
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let frame = 0;
+    let target = 0;
+    let last = 0;
+    let running = false;
+    let timers: number[] = [];
+
+    const draw = () => {
+      robot.style.backgroundPosition = `${((frame % COLS) / (COLS - 1)) * 100}% ${(Math.floor(frame / COLS) / (ROWS - 1)) * 100}%`;
+    };
+
+    const tick = (now: number) => {
+      if (now - last >= FRAME_MS) {
+        last = now;
+        // Shortest way round the ring, so rest -> step three doesn't sweep past
+        // the other two.
+        const ahead = (target - frame + FRAMES) % FRAMES;
+        frame = (frame + (ahead <= FRAMES / 2 ? 1 : -1) + FRAMES) % FRAMES;
+        draw();
+      }
+      if (frame === target) running = false;
+      else requestAnimationFrame(tick);
+    };
+
+    const point = (step: number) => {
+      target = step < 0 ? 0 : POSES[step];
+      steps.forEach((el, i) => el.classList.toggle('is-pointed', i === step));
+      if (still) {
+        frame = target;
+        draw();
+      } else if (!running && frame !== target) {
+        running = true;
+        requestAnimationFrame(tick);
+      }
+    };
+
+    const cancel = () => {
+      timers.forEach(clearTimeout);
+      timers = [];
+    };
+    const later = (ms: number, step: number) => timers.push(window.setTimeout(() => point(step), ms));
+
+    steps.forEach((el, i) => {
+      el.addEventListener('pointerenter', () => {
+        cancel();
+        point(i);
+      });
+      el.addEventListener('pointerleave', () => {
+        cancel();
+        later(500, -1);
+      });
+    });
+
+    if (still) return;
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        observer.disconnect();
+        if (target !== 0) return; // already pointing at a hovered step
+        later(300, 0);
+        later(2000, 1);
+        later(3500, 2);
+        later(5200, -1);
+      },
+      { threshold: 0.7 }
+    );
+    observer.observe(robot);
+  });
+</script>
+
+<style>
+  .robot-guide {
+    height: 300px;
+    aspect-ratio: 516 / 800;
+    margin: 0 auto;
+    background: url('/img/robot/robot-guide-v1.webp') 0 0 / 600% 500% no-repeat;
+  }
+
+  @media (min-width: 901px) {
+    .robot-guide {
+      height: 480px;
+      /* The pointing hand reaches into the gap towards the steps. */
+      margin: auto -28px -4px auto;
+    }
+  }
+</style>

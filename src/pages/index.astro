@@ -10,11 +10,12 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import TeamCards from '../components/TeamCards.astro';
 import BrandFilm from '../components/BrandFilm.astro';
-import LeadCheck from '../components/LeadCheck.astro';
 import StatsStrip from '../components/StatsStrip.astro';
 import SectionNav from '../components/SectionNav.astro';
 import IconSprite from '../components/IconSprite.astro';
 import ArticleCard from '../components/blog/ArticleCard.astro';
+import RobotGuide from '../components/RobotGuide.astro';
+import RobotWave from '../components/RobotWave.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { events, formatUpcomingDate, formatPastDate } from '../data/events';
 import { team, accentFor } from '../data/team';
@@ -219,6 +220,7 @@ const latestPosts = (await getCollection('blog'))
       <div class="home-row methodology">
         <div class="home-head">
           <h3 class="methodology-title">Our Methodology</h3>
+          <RobotGuide />
         </div>
         <ol class="home-body methodology-steps">
           <li class="methodology-step">
@@ -238,8 +240,6 @@ const latestPosts = (await getCollection('blog'))
           </li>
         </ol>
       </div>
-
-      <LeadCheck />
 
       <StatsStrip />
 
@@ -463,7 +463,10 @@ const latestPosts = (await getCollection('blog'))
   <!-- CTA band -->
   <section class="section" aria-label="Get in touch">
     <div class="container">
-      <CtaBand />
+      <div class="cta-with-robot">
+        <RobotWave />
+        <CtaBand />
+      </div>
     </div>
   </section>
 

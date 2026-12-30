@@ -1049,6 +1049,21 @@ body {
   max-width: 52ch;
 }
 
+/* The step the robot is pointing at (RobotGuide.astro). */
+.methodology-step .methodology-label {
+  transition: color 0.3s var(--ease);
+}
+
+.methodology-step.is-pointed .methodology-label {
+  color: var(--primary);
+}
+
+/* Room for the robot above the closing CTA band (RobotWave.astro). */
+.cta-with-robot {
+  position: relative;
+  margin-top: 150px;
+}
+
 @media (min-width: 901px) {
   .home .home-row {
     display: grid;
@@ -1111,6 +1126,7 @@ body {
     grid-template-columns: 3rem minmax(0, 14rem) minmax(0, 1fr);
     column-gap: var(--space-md);
     align-items: baseline;
+    align-content: center;
     padding: var(--space-lg) 0;
   }
 
@@ -1120,7 +1136,25 @@ body {
 
   /* Line the rail heading up with the first step's label, not the hairline. */
   .home .methodology > .home-head {
+    display: flex;
+    flex-direction: column;
     padding-top: calc(var(--space-lg) + 2px);
+  }
+
+  /* The steps share the robot's height, and one line runs under both, so he
+     stands on it. */
+  .home .methodology {
+    align-items: stretch;
+    border-bottom: 1px solid var(--border-default);
+  }
+
+  .home .methodology-steps {
+    display: grid;
+    grid-auto-rows: 1fr;
+  }
+
+  .home .methodology-step:last-child {
+    border-bottom: 0;
   }
 
   .home .methodology-step .methodology-desc {
